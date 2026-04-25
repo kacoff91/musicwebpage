@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Survey Form</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .survey-container {
+      max-width: 700px;
+      margin: 30px auto;
+      padding: 30px;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .survey-container h1 {
+      text-align: center;
+      color: #1b425c;
+      margin-bottom: 30px;
+      font-size: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+
+    .form-group input[type="text"]:focus,
+    .form-group input[type="email"]:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #1abc9c;
+      box-shadow: 0 0 0 3px rgba(26, 188, 156, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    /* Fieldset Styling */
+    fieldset {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 25px;
+      background: #f8fafc;
+    }
+
+    legend {
+      padding: 0 12px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #1b425c;
+    }
+
+    /* Radio Button and Checkbox Styling */
+    .radio-group,
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .radio-item,
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .radio-item input[type="radio"],
+    .checkbox-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .radio-item label,
+    .checkbox-item label {
+      margin: 0;
+      font-weight: 400;
+      color: #444;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    /* Button Styling */
+    .button-group {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    button {
+      padding: 12px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button[type="submit"] {
+      background-color: #1abc9c;
+      color: white;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #159584;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(26, 188, 156, 0.3);
+    }
+
+    button[type="reset"] {
+      background-color: #95a5a6;
+      color: white;
+    }
+
+    button[type="reset"]:hover {
+      background-color: #7f8c8d;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Responsive Design */
+    @media screen and (max-width: 768px) {
+      .survey-container {
+        margin: 20px;
+        padding: 20px;
+      }
+
+      .survey-container h1 {
+        font-size: 1.6rem;
+      }
+
+      fieldset {
+        padding: 15px;
+      }
+
+      .button-group {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <div class="container">
+      <h1>Music Survey</h1>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="milestone.html">About</a></li>
+          <li><a href="resume.html">Resume</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="gallery.html">Assignments</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="survey-container">
+    <h1>Music Preferences Survey</h1>
+    <p style="text-align: center; color: #666; margin-bottom: 25px;">Help us understand your music preferences by completing this survey.</p>
+
+    <form>
+      <!-- Name Field -->
+      <div class="form-group">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+
+      <!-- Email Field -->
+      <div class="form-group">
+        <label for="email">E-mail Address:</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <!-- Comments Text Area (60 characters wide, 3 rows high) -->
+      <div class="form-group">
+        <label for="comments">Additional Comments (60 characters wide, 3 rows):</label>
+        <textarea id="comments" name="comments" cols="60" rows="3" placeholder="Share your thoughts about music..."></textarea>
+      </div>
+
+      <!-- Radio Button Group: Favorite Music Genre -->
+      <fieldset>
+        <legend>What is your favorite music genre?</legend>
+        <div class="radio-group">
+          <div class="radio-item">
+            <input type="radio" id="pop" name="genre" value="Pop">
+            <label for="pop">Pop</label>
+          </div>
+          <div class="radio-item">
+            <input type="radio" id="rock" name="genre" value="Rock">
+            <label for="rock">Rock</label>
+          </div>
+          <div class="radio-item">
+            <input type="radio" id="hiphop" name="genre" value="Hip-Hop">
+            <label for="hiphop">Hip-Hop</label>
+          </div>
+          <div class="radio-item">
+            <input type="radio" id="jazz" name="genre" value="Jazz">
+            <label for="jazz">Jazz</label>
+          </div>
+          <div class="radio-item">
+            <input type="radio" id="classical" name="genre" value="Classical">
+            <label for="classical">Classical</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Checkbox Group: Where Do You Listen to Music? -->
+      <fieldset>
+        <legend>Where do you typically listen to music? (Select all that apply)</legend>
+        <div class="checkbox-group">
+          <div class="checkbox-item">
+            <input type="checkbox" id="home" name="location" value="At Home">
+            <label for="home">At Home</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="car" name="location" value="In Car">
+            <label for="car">In Car</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="work" name="location" value="At Work">
+            <label for="work">At Work</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="gym" name="location" value="At the Gym">
+            <label for="gym">At the Gym</label>
+          </div>
+          <div class="checkbox-item">
+            <input type="checkbox" id="concert" name="location" value="At Concerts">
+            <label for="concert">At Concerts</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Select Box: How Often Do You Purchase Music? -->
+      <div class="form-group">
+        <label for="purchase-frequency">How often do you purchase or download music?</label>
+        <select id="purchase-frequency" name="purchase-frequency">
+          <option value="">-- Select an option --</option>
+          <option value="weekly">Weekly</option>
+          <option value="monthly">Monthly</option>
+          <option value="quarterly">Every 3 Months</option>
+          <option value="yearly">Yearly</option>
+          <option value="rarely">Rarely</option>
+        </select>
+      </div>
+
+      <!-- Submit and Reset Buttons -->
+      <div class="button-group">
+        <button type="submit">Submit Survey</button>
+        <button type="reset">Clear Form</button>
+      </div>
+    </form>
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 kelvin acoff</p>
+  </footer>
+</body>
+</html>
